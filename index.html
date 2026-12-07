@@ -3,40 +3,43 @@
 <html lang="en">
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Dr. Vedanti Shah — Healthcare, Product & Research</title>
+  <title>Dr. Vedanti Shah — Healthcare, Research & Digital Health</title>
 
-<meta name="description" content="Dr. Vedanti Shah. Registered dentist exploring healthcare product, research, clinical workflows and digital health.">
+  <meta name="description" content="Dr. Vedanti Shah, healthcare professional working at the intersection of clinical experience, healthcare research, AI and product design.">
 
-<meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FFFFFF">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 
-/* 01 — DESIGN SYSTEM */
+/* ======================================
+   01 / DESIGN SYSTEM
+====================================== */
 
 :root {
   --white: #FFFFFF;
-  --blush: #FFF3F7;
-  --petal: #F8DEE8;
-  --pink: #E7A6BF;
-  --rose: #A33D65;
+  --blush: #FFF6F9;
+  --petal: #F5D9E4;
+  --pink: #E4A5BD;
+  --rose: #9E3B62;
+
   --ink: #30242B;
-  --muted: #71616B;
-  --line: #EDD9E2;
+  --muted: #685A63;
+  --line: #EEDCE4;
 
-  --heading: 'Archivo', Arial, sans-serif;
-  --body: 'Atkinson Hyperlegible', Arial, sans-serif;
-  --mono: 'IBM Plex Mono', monospace;
+  --heading: 'Bricolage Grotesque', Arial, sans-serif;
+  --body: 'Instrument Sans', Arial, sans-serif;
+  --mono: 'Space Mono', monospace;
 
-  --width: 1160px;
-  --gutter: 32px;
+  --width: 1200px;
+  --gutter: 40px;
 }
 
 * {
@@ -45,7 +48,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 95px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -53,8 +56,8 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -73,66 +76,65 @@ a:focus-visible {
   outline-offset: 5px;
 }
 
-h1, h2, h3 {
-  font-family: var(--heading);
+h1, h2, h3, p {
   margin: 0;
 }
 
-p {
-  margin: 0;
+h1, h2, h3 {
+  font-family: var(--heading);
 }
 
 .container {
   width: 100%;
   max-width: var(--width);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding-inline: var(--gutter);
 }
 
 .section {
-  padding: 100px 0;
+  padding-block: 96px;
 }
 
 .section-label {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 28px;
-  color: var(--rose);
+  margin-bottom: 22px;
+
   font-family: var(--mono);
+  color: var(--rose);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .section-label::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
   background: var(--rose);
 }
 
 .section-title {
-  font-size: clamp(32px, 4.5vw, 54px);
-  font-weight: 700;
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -.045em;
 }
 
-.body-copy {
-  max-width: 650px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.body-copy p + p {
+.section-description {
+  max-width: 630px;
   margin-top: 18px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
 }
 
 
-/* 02 — NAVIGATION */
+/* ======================================
+   02 / NAVIGATION
+====================================== */
 
 .header {
   position: sticky;
@@ -144,74 +146,107 @@ p {
 
 .nav {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 24px;
-  min-height: 78px;
+  min-height: 76px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+
   font-family: var(--heading);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -.04em;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -.035em;
 }
 
 .brand-mark {
   display: grid;
-  grid-template-columns: repeat(2, 5px);
+  grid-template-columns: repeat(2, 6px);
   gap: 2px;
 }
 
 .brand-mark span {
-  height: 5px;
+  width: 6px;
+  height: 6px;
   background: var(--rose);
 }
 
-.brand-mark span:last-child {
+.brand-mark span:nth-child(2) {
   background: var(--pink);
+}
+
+.brand-mark span:nth-child(3) {
+  background: var(--petal);
 }
 
 .nav-links {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 26px;
-  font-size: 14px;
-  font-weight: 700;
+  align-items: center;
+  gap: 32px;
 }
 
 .nav-links a {
+  position: relative;
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--muted);
-  transition: color .2s ease;
 }
 
 .nav-links a:hover {
   color: var(--rose);
 }
 
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 1px;
+  background: var(--rose);
+  transition: width .2s ease;
+}
 
-/* 03 — HERO */
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+/* ======================================
+   03 / HERO
+====================================== */
 
 .hero {
-  padding: 112px 0 100px;
+  padding-block: 100px 90px;
 }
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) 230px;
   align-items: center;
+  gap: 50px;
+}
+
+.hero-tag {
+  margin-bottom: 26px;
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: .065em;
 }
 
 .hero h1 {
   max-width: 800px;
-  font-size: clamp(43px, 6.2vw, 80px);
-  font-weight: 800;
-  line-height: 1.05;
+  font-size: clamp(44px, 6.2vw, 82px);
+  font-weight: 600;
+  line-height: 1.02;
   letter-spacing: -.055em;
 }
 
@@ -220,28 +255,20 @@ p {
   color: var(--rose);
 }
 
-.hero-subtitle {
-  margin-top: 24px;
-  font-family: var(--heading);
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -.02em;
-}
-
 .hero-description {
-  max-width: 610px;
-  margin-top: 24px;
+  max-width: 650px;
+  margin-top: 30px;
+
   color: var(--muted);
   font-size: 18px;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .hero-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  align-items: center;
+  gap: 14px;
   margin-top: 32px;
 }
 
@@ -250,12 +277,13 @@ p {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 12px 22px;
+
+  padding: 12px 23px;
   background: var(--rose);
-  border: 1px solid var(--rose);
   color: var(--white);
-  font-family: var(--heading);
-  font-size: 13px;
+  border: 1px solid var(--rose);
+
+  font-size: 14px;
   font-weight: 600;
   transition: background .2s ease, color .2s ease;
 }
@@ -265,15 +293,24 @@ p {
   color: var(--rose);
 }
 
-.text-link {
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+
+  padding: 12px 23px;
+  border: 1px solid var(--line);
+  background: var(--white);
+
+  font-size: 14px;
+  font-weight: 600;
   color: var(--rose);
-  font-size: 15px;
-  font-weight: 700;
-  border-bottom: 1px solid var(--pink);
+  transition: background .2s ease;
 }
 
-.hero-art {
-  align-self: center;
+.button-secondary:hover {
+  background: var(--blush);
 }
 
 .hero-art svg {
@@ -282,356 +319,342 @@ p {
   height: auto;
 }
 
-.art-caption {
-  margin-top: 18px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  line-height: 1.8;
-  letter-spacing: .06em;
+
+/* ======================================
+   04 / PROJECTS
+====================================== */
+
+.projects {
+  border-top: 1px solid var(--line);
+  background: var(--white);
 }
 
-.identity-strip {
+.projects-heading {
+  margin-bottom: 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.project-card {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  padding-top: 24px;
-  margin-top: 64px;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: uppercase;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 310px;
+  padding: 30px;
+
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  background: var(--white);
+  transition: background .2s ease;
 }
 
-.identity-strip span::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 9px;
-  background: var(--pink);
-}
-
-
-/* 04 — CLINICAL PERSPECTIVE */
-
-.perspective {
+.project-card:hover {
   background: var(--blush);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
-.editorial-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
+.project-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
 }
 
-.perspective .section-title {
-  max-width: 490px;
-}
-
-
-/* 05 — AREAS OF INTEREST */
-
-.interest-intro {
-  margin-bottom: 42px;
-}
-
-.interest-intro .body-copy {
-  margin-top: 18px;
-}
-
-.interest-list {
-  border-top: 1px solid var(--line);
-}
-
-.interest-row {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.interest-number {
-  color: var(--rose);
+.project-number {
   font-family: var(--mono);
+  color: var(--rose);
   font-size: 12px;
 }
 
-.interest-row h3 {
-  font-size: clamp(21px, 2.4vw, 28px);
-  font-weight: 700;
-  letter-spacing: -.035em;
-  line-height: 1.3;
-}
-
-.interest-row p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-
-/* 06 — APPROACH */
-
-.approach {
-  background: var(--blush);
-}
-
-.approach-intro {
-  max-width: 700px;
-  margin-top: 20px;
-  color: var(--muted);
-}
-
-.process {
+.project-pixels {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-top: 52px;
-  border-top: 1px solid var(--pink);
-  border-bottom: 1px solid var(--pink);
+  grid-template-columns: repeat(3, 7px);
+  gap: 3px;
 }
 
-.process-step {
-  padding: 28px 20px 30px;
-  border-right: 1px solid var(--pink);
+.project-pixels span {
+  width: 7px;
+  height: 7px;
+  background: var(--petal);
+  transition: background .2s ease;
 }
 
-.process-step:first-child {
-  padding-left: 0;
-}
-
-.process-step:last-child {
-  border-right: 0;
-}
-
-.pixel {
-  display: block;
-  height: 12px;
-  width: 12px;
-  margin-bottom: 25px;
+.project-pixels span:nth-child(3) {
   background: var(--pink);
 }
 
-.process-step:nth-child(2) .pixel {
-  background: #D98BA9;
-}
-
-.process-step:nth-child(3) .pixel {
-  background: #C76D91;
-}
-
-.process-step:nth-child(4) .pixel {
-  background: #B84D77;
-}
-
-.process-step:nth-child(5) .pixel {
+.project-pixels span:nth-child(5) {
   background: var(--rose);
 }
 
-.process-step h3 {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -.03em;
-}
-
-.process-step p {
-  margin-top: 10px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-
-/* 07 — CLINICAL FOUNDATION */
-
-.about-content {
-  margin-top: 30px;
-}
-
-.credentials {
-  margin-top: 40px;
-  border-top: 1px solid var(--line);
-}
-
-.credential {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.credential span {
-  font-family: var(--mono);
-  color: var(--rose);
-  font-size: 11px;
-  text-transform: uppercase;
-}
-
-.credential strong {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-
-/* 08 — PROFESSIONAL DEVELOPMENT */
-
-.development {
-  border-top: 1px solid var(--line);
-}
-
-.development .body-copy {
-  margin-top: 20px;
-}
-
-.capabilities {
-  margin-top: 42px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-}
-
-.capability-group {
-  padding-top: 22px;
-  border-top: 3px solid var(--pink);
-}
-
-.capability-group h3 {
-  font-family: var(--heading);
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -.03em;
-}
-
-.capability-group ul {
-  padding: 0;
-  margin: 20px 0 0;
-  list-style: none;
-}
-
-.capability-group li {
-  position: relative;
-  padding: 10px 0 10px 18px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
-}
-
-.capability-group li::before {
-  content: "";
-  position: absolute;
-  top: 21px;
-  left: 0;
-  width: 6px;
-  height: 6px;
+.project-card:hover .project-pixels span:nth-child(2) {
   background: var(--pink);
 }
 
+.project-card h3 {
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
 
-/* 09 — CONTACT */
+.project-category {
+  margin-top: 12px;
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.project-description {
+  max-width: 430px;
+  margin-top: 18px;
+  margin-bottom: 24px;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-bottom: 3px;
+
+  color: var(--rose);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--pink);
+}
+
+.project-link:hover {
+  border-color: var(--rose);
+}
+
+.project-status {
+  margin-top: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.project-card.pending {
+  background: #FFFCFD;
+}
+
+.project-card.pending h3 {
+  color: var(--muted);
+}
+
+
+/* ======================================
+   05 / ABOUT
+====================================== */
+
+.about {
+  background: var(--blush);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about .section-title {
+  max-width: 750px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 80px;
+  align-items: start;
+  margin-top: 42px;
+}
+
+.ledger {
+  margin: 0;
+  border-top: 1px solid var(--pink);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger dt {
+  margin: 0;
+  padding-top: 3px;
+
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.ledger dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.about-copy {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.about-copy p + p {
+  margin-top: 24px;
+}
+
+
+/* ======================================
+   06 / CONTACT
+====================================== */
 
 .contact {
-  background: var(--petal);
+  background: var(--white);
 }
 
 .contact-layout {
   display: grid;
-  grid-template-columns: 1fr 200px;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 160px;
   align-items: center;
+  gap: 50px;
 }
 
 .contact h2 {
-  max-width: 680px;
-  font-size: clamp(38px, 5.5vw, 66px);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: 1.1;
+  max-width: 850px;
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.15;
 }
 
-.contact .body-copy {
-  margin-top: 20px;
+.contact p:not(.section-label) {
+  max-width: 630px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 17px;
 }
 
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
-  margin-top: 32px;
+  gap: 24px;
+  margin-top: 30px;
 }
 
 .contact-links a {
-  font-size: 16px;
-  font-weight: 700;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pink);
   color: var(--rose);
-  border-bottom: 1px solid var(--rose);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-links a:hover {
+  border-color: var(--rose);
 }
 
 .contact-art {
+  display: block;
   width: 100%;
   height: auto;
 }
 
 
-/* 10 — FOOTER */
+/* ======================================
+   07 / FOOTER
+====================================== */
 
 .footer {
-  background: var(--white);
+  background: var(--blush);
   border-top: 1px solid var(--line);
 }
 
 .footer-content {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
-  padding-top: 26px;
-  padding-bottom: 26px;
+  gap: 14px;
+  padding-block: 24px;
+
+  font-size: 12px;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
+}
+
+.back-top {
+  font-size: 12px;
+  color: var(--rose);
 }
 
 
-/* 11 — TABLET */
+/* ======================================
+   08 / TABLET
+====================================== */
 
 @media (max-width: 900px) {
 
-  .hero-layout {
-    grid-template-columns: 1fr 160px;
-    gap: 30px;
+  :root {
+    --gutter: 28px;
   }
 
-  .editorial-grid {
-    gap: 36px;
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 25px;
+  }
+
+  .hero {
+    padding-block: 80px 75px;
   }
 
   .section {
-    padding: 75px 0;
+    padding-block: 75px;
   }
 
-  .process {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .about-grid {
+    gap: 40px;
   }
 
-  .process-step {
-    border-right: 0;
-    border-bottom: 1px solid var(--pink);
-    padding: 24px 15px 24px 0;
+  .ledger-row {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 15px;
   }
 
-  .process-step:last-child {
-    border-bottom: 0;
+  .project-card {
+    padding: 25px;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 25px;
   }
 }
 
 
-/* 12 — MOBILE */
+/* ======================================
+   09 / MOBILE
+====================================== */
 
 @media (max-width: 600px) {
 
@@ -646,115 +669,134 @@ p {
   .nav {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    padding-top: 16px;
-    padding-bottom: 16px;
+    gap: 6px;
+    padding-block: 16px;
+  }
+
+  .brand {
+    font-size: 17px;
   }
 
   .nav-links {
-    gap: 16px;
+    gap: 25px;
+  }
+
+  .nav-links a {
     font-size: 13px;
   }
 
   .hero {
-    padding: 65px 0 55px;
+    padding-block: 65px 55px;
   }
 
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .hero h1 {
-    font-size: clamp(38px, 10vw, 55px);
-  }
-
-  .hero-description {
-    font-size: 17px;
-  }
-
-  .hero-art {
-    max-width: 115px;
-    justify-self: end;
-  }
-
-  .art-caption {
-    display: none;
-  }
-
-  .identity-strip {
-    margin-top: 32px;
-    gap: 12px;
-    font-size: 10px;
-  }
-
-  .section {
-    padding: 64px 0;
-  }
-
-  .section-title {
-    font-size: 35px;
-  }
-
-  .editorial-grid {
-    grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .interest-row {
-    grid-template-columns: 28px minmax(0, 1fr);
+  .hero-tag {
+    margin-bottom: 22px;
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(39px, 10.5vw, 57px);
+  }
+
+  .hero-description {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .hero-art {
+    width: 105px;
+    justify-self: end;
+  }
+
+  .hero-actions {
     gap: 10px;
-    padding: 24px 0;
+    margin-top: 26px;
   }
 
-  .interest-row p {
-    grid-column: 2;
+  .button,
+  .button-secondary {
+    padding: 12px 17px;
+    font-size: 13px;
   }
 
-  .interest-row h3 {
-    font-size: 23px;
+  .section {
+    padding-block: 62px;
   }
 
-  .process {
+  .section-title {
+    font-size: 36px;
+  }
+
+  .section-description {
+    font-size: 16px;
+  }
+
+  .project-grid {
     grid-template-columns: 1fr;
-    margin-top: 32px;
   }
 
-  .process-step {
-    padding: 22px 0;
+  .project-card {
+    min-height: 265px;
+    padding: 24px;
   }
 
-  .pixel {
-    margin-bottom: 14px;
+  .project-top {
+    margin-bottom: 24px;
   }
 
-  .credential {
-    grid-template-columns: 90px 1fr;
-    gap: 12px;
+  .project-card h3 {
+    font-size: 36px;
   }
 
-  .capabilities {
+  .about-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 34px;
+    margin-top: 30px;
+  }
+
+  .ledger-row {
+    grid-template-columns: 95px minmax(0, 1fr);
+  }
+
+  .about-copy {
+    font-size: 16px;
   }
 
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 24px;
+  }
+
+  .contact h2 {
+    font-size: 36px;
   }
 
   .contact-art {
-    width: 100px;
+    width: 90px;
     justify-self: end;
   }
 
-  .footer-content {
+  .contact p:not(.section-label) {
+    font-size: 16px;
+  }
+
+  .contact-links {
     flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 16px;
   }
 }
 
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
@@ -766,7 +808,6 @@ p {
 
 </style>
 </head>
-
 
 <body>
 
@@ -789,8 +830,7 @@ p {
     </a>
 
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#perspective">Perspective</a>
-      <a href="#interests">Interests</a>
+      <a href="#work">Projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -801,151 +841,93 @@ p {
 
 <main id="home">
 
+
 <!-- HERO -->
 
 <section class="hero">
 
-  <div class="container">
+  <div class="container hero-layout">
 
-    <div class="hero-layout">
+    <div class="hero-content">
 
-      <div>
+      <p class="hero-tag">
+        HEALTHCARE • RESEARCH • AI &amp; PRODUCT DESIGN
+      </p>
 
-        <p class="section-label">
-          Healthcare / Product / Research
-        </p>
+      <h1>
+        Clinical experience meets
+        <span>digital health.</span>
+      </h1>
 
-        <h1>
-          Understanding healthcare
-          <span>from the inside.</span>
-        </h1>
+      <p class="hero-description">
+        I’m Dr. Vedanti Shah, a healthcare professional
+        with three years of clinical experience.
+        I bring clinical insight together with healthcare
+        research, AI, product thinking and design to
+        build practical digital solutions.
+      </p>
 
-        <p class="hero-subtitle">
-          Exploring how better systems can improve it.
-        </p>
+      <div class="hero-actions">
 
-        <p class="hero-description">
-          I'm Dr. Vedanti Shah, a registered dentist with
-          two years of clinical experience. I am extending
-          my clinical understanding into healthcare product,
-          research, UX and digital health.
-        </p>
+        <a class="button" href="#work">
+          Explore my work ↗
+        </a>
 
-        <div class="hero-actions">
-
-          <a class="button" href="#about">
-            Get to know me ↗
-          </a>
-
-          <a class="text-link" href="#contact">
-            Let's connect
-          </a>
-
-        </div>
-
-      </div>
-
-      <div class="hero-art" aria-hidden="true">
-
-        <svg viewBox="0 0 240 240">
-
-          <defs>
-            <pattern id="pixels" width="20" height="20"
-                     patternUnits="userSpaceOnUse">
-              <rect width="14" height="14" fill="#F8DEE8"/>
-            </pattern>
-          </defs>
-
-          <rect x="40" y="20" width="160" height="200"
-                fill="url(#pixels)"/>
-
-          <g fill="#E7A6BF">
-            <rect x="40" y="60" width="14" height="14"/>
-            <rect x="60" y="80" width="14" height="14"/>
-            <rect x="80" y="100" width="14" height="14"/>
-            <rect x="100" y="120" width="14" height="14"/>
-            <rect x="120" y="140" width="14" height="14"/>
-            <rect x="140" y="160" width="14" height="14"/>
-            <rect x="160" y="180" width="14" height="14"/>
-          </g>
-
-          <g fill="#A33D65">
-            <rect x="100" y="80" width="14" height="14"/>
-            <rect x="120" y="80" width="14" height="14"/>
-            <rect x="100" y="100" width="14" height="14"/>
-            <rect x="120" y="100" width="14" height="14"/>
-            <rect x="140" y="100" width="14" height="14"/>
-            <rect x="120" y="120" width="14" height="14"/>
-          </g>
-
-          <g fill="#FFFFFF">
-            <rect x="40" y="20" width="40" height="40"/>
-            <rect x="180" y="20" width="20" height="60"/>
-            <rect x="40" y="160" width="40" height="60"/>
-            <rect x="180" y="180" width="20" height="40"/>
-          </g>
-
-        </svg>
-
-        <p class="art-caption">
-          PEOPLE. SYSTEMS. CONNECTIONS.
-        </p>
+        <a class="button-secondary" href="#about">
+          About
+        </a>
 
       </div>
 
     </div>
 
-    <div class="identity-strip">
-      <span>Bachelor of Dental Surgery</span>
-      <span>Registered Dentist</span>
-      <span>Healthcare & Digital Health</span>
-    </div>
 
-  </div>
+    <!-- DECORATIVE PIXEL ART -->
 
-</section>
+    <div class="hero-art" aria-hidden="true">
 
+      <svg viewBox="0 0 220 220">
 
-<!-- PERSPECTIVE -->
+        <g fill="#F5D9E4">
+          <rect x="20" y="20" width="16" height="16"/>
+          <rect x="40" y="20" width="16" height="16"/>
+          <rect x="60" y="20" width="16" height="16"/>
+          <rect x="20" y="40" width="16" height="16"/>
+          <rect x="40" y="40" width="16" height="16"/>
+          <rect x="60" y="60" width="16" height="16"/>
+          <rect x="80" y="60" width="16" height="16"/>
+          <rect x="100" y="40" width="16" height="16"/>
+          <rect x="120" y="60" width="16" height="16"/>
+          <rect x="140" y="80" width="16" height="16"/>
+          <rect x="160" y="100" width="16" height="16"/>
+          <rect x="180" y="120" width="16" height="16"/>
+          <rect x="60" y="140" width="16" height="16"/>
+          <rect x="80" y="160" width="16" height="16"/>
+          <rect x="100" y="180" width="16" height="16"/>
+          <rect x="160" y="180" width="16" height="16"/>
+          <rect x="180" y="180" width="16" height="16"/>
+        </g>
 
-<section id="perspective" class="section perspective">
+        <g fill="#E4A5BD">
+          <rect x="60" y="40" width="16" height="16"/>
+          <rect x="80" y="80" width="16" height="16"/>
+          <rect x="100" y="80" width="16" height="16"/>
+          <rect x="120" y="100" width="16" height="16"/>
+          <rect x="140" y="120" width="16" height="16"/>
+          <rect x="160" y="140" width="16" height="16"/>
+          <rect x="120" y="160" width="16" height="16"/>
+          <rect x="180" y="160" width="16" height="16"/>
+        </g>
 
-  <div class="container">
+        <g fill="#9E3B62">
+          <rect x="80" y="100" width="16" height="16"/>
+          <rect x="100" y="100" width="16" height="16"/>
+          <rect x="100" y="120" width="16" height="16"/>
+          <rect x="120" y="120" width="16" height="16"/>
+          <rect x="120" y="140" width="16" height="16"/>
+        </g>
 
-    <p class="section-label">01 / My perspective</p>
-
-    <div class="editorial-grid">
-
-      <h2 class="section-title">
-        Healthcare is a journey,
-        not an isolated encounter.
-      </h2>
-
-      <div class="body-copy">
-
-        <p>
-          Healthcare extends beyond the consultation.
-          It involves people, information, decisions,
-          coordination and follow-ups across different
-          settings.
-        </p>
-
-        <p>
-          My clinical experience has made me curious
-          about the systems surrounding care: where
-          information becomes fragmented, where
-          workflows become difficult, and how
-          technology can support the people
-          navigating them.
-        </p>
-
-        <p>
-          I am interested in problems where understanding
-          the healthcare context is just as important
-          as understanding the technology being introduced.
-        </p>
-
-      </div>
+      </svg>
 
     </div>
 
@@ -954,206 +936,150 @@ p {
 </section>
 
 
-<!-- AREAS OF INTEREST -->
+<!-- PROJECTS -->
 
-<section id="interests" class="section">
+<section id="work" class="section projects">
 
   <div class="container">
 
-    <div class="interest-intro">
+    <div class="projects-heading">
 
-      <p class="section-label">02 / Areas of interest</p>
+      <p class="section-label">01 / Projects</p>
 
-      <h2 class="section-title">
-        The questions I'm drawn to.
-      </h2>
+      <h2 class="section-title">My work.</h2>
 
-      <p class="body-copy">
-        Exploring healthcare through the connected
-        disciplines of product, research, technology
-        and human experience.
+      <p class="section-description">
+        Independent projects across healthcare research,
+        AI, product design and digital health.
       </p>
 
     </div>
 
-    <div class="interest-list">
-
-      <article class="interest-row">
-        <span class="interest-number">01.</span>
-        <h3>Healthcare product & workflows</h3>
-        <p>
-          Patient journeys, care coordination,
-          workflow challenges, user needs and
-          opportunities for improvement.
-        </p>
-      </article>
-
-      <article class="interest-row">
-        <span class="interest-number">02.</span>
-        <h3>Healthcare research & systems</h3>
-        <p>
-          Understanding healthcare problems through
-          evidence, data interpretation and
-          structured investigation.
-        </p>
-      </article>
-
-      <article class="interest-row">
-        <span class="interest-number">03.</span>
-        <h3>Digital health & AI</h3>
-        <p>
-          Technology-enabled healthcare,
-          clinical decision workflows and
-          responsible integration of AI.
-        </p>
-      </article>
-
-      <article class="interest-row">
-        <span class="interest-number">04.</span>
-        <h3>Clinical UX & human factors</h3>
-        <p>
-          Understanding how patients, caregivers and
-          healthcare professionals interact with
-          information, systems and digital tools.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
+    <div class="project-grid">
 
 
-<!-- APPROACH -->
+      <!-- PROJECT 01 / CARELOOP -->
 
-<section id="approach" class="section approach">
+      <article class="project-card">
 
-  <div class="container">
+        <div class="project-top">
 
-    <p class="section-label">03 / How I think</p>
+          <span class="project-number">01</span>
 
-    <h2 class="section-title">
-      Context before solutions.
-    </h2>
-
-    <p class="approach-intro">
-      I am drawn to understanding why something works
-      the way it does, what is missing and what could
-      be improved. My approach begins with curiosity
-      and develops through structured investigation.
-    </p>
-
-    <div class="process">
-
-      <article class="process-step">
-        <span class="pixel" aria-hidden="true"></span>
-        <h3>Understand</h3>
-        <p>Explore the people, context and existing workflow.</p>
-      </article>
-
-      <article class="process-step">
-        <span class="pixel" aria-hidden="true"></span>
-        <h3>Investigate</h3>
-        <p>Examine information, evidence and assumptions.</p>
-      </article>
-
-      <article class="process-step">
-        <span class="pixel" aria-hidden="true"></span>
-        <h3>Frame</h3>
-        <p>Identify the underlying problem and constraints.</p>
-      </article>
-
-      <article class="process-step">
-        <span class="pixel" aria-hidden="true"></span>
-        <h3>Explore</h3>
-        <p>Consider possible solutions and their trade-offs.</p>
-      </article>
-
-      <article class="process-step">
-        <span class="pixel" aria-hidden="true"></span>
-        <h3>Evaluate</h3>
-        <p>Understand feasibility, risks and validation needs.</p>
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- CLINICAL FOUNDATION -->
-
-<section id="about" class="section">
-
-  <div class="container">
-
-    <p class="section-label">04 / About me</p>
-
-    <div class="editorial-grid">
-
-      <div>
-
-        <h2 class="section-title">
-          My foundation is clinical practice.
-        </h2>
-
-        <div class="credentials">
-
-          <div class="credential">
-            <span>Education</span>
-            <strong>Bachelor of Dental Surgery</strong>
-          </div>
-
-          <div class="credential">
-            <span>Profession</span>
-            <strong>Registered Dentist</strong>
-          </div>
-
-          <div class="credential">
-            <span>Experience</span>
-            <strong>2 years of clinical experience</strong>
-          </div>
-
-          <div class="credential">
-            <span>Settings</span>
-            <strong>Government hospitals, NGOs and clinical practice</strong>
-          </div>
+          <span class="project-pixels" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
 
         </div>
 
-      </div>
+        <h3>CareLoop</h3>
 
-      <div class="body-copy about-content">
-
-        <p>
-          I am a healthcare professional with a
-          background in dentistry and experience
-          across different clinical environments.
+        <p class="project-category">
+          Clinical Workflows • Product Design
         </p>
 
-        <p>
-          Working directly with patients has shaped
-          how I understand treatment decisions,
-          communication, patient needs and the practical
-          realities of healthcare delivery.
+        <p class="project-description">
+          Designed around clinical workflows, patient needs
+          and everyday challenges in healthcare delivery,
+          translating clinical knowledge into a practical
+          digital solution.
         </p>
 
-        <p>
-          My interest is increasingly directed towards
-          the larger systems that influence those
-          experiences — the workflows, information,
-          products and technologies that support care.
+        <a class="project-link"
+           href="projects/Careloop/careloop.html">
+          View project ↗
+        </a>
+
+      </article>
+
+
+      <!-- PROJECT 02 / IHI -->
+
+      <article class="project-card">
+
+        <div class="project-top">
+
+          <span class="project-number">02</span>
+
+          <span class="project-pixels" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+
+        </div>
+
+        <h3>IHI</h3>
+
+        <p class="project-category">
+          Healthcare Research • Product &amp; Design
         </p>
 
-        <p>
-          My transition into digital health builds
-          upon my clinical background rather than
-          leaving it behind.
+        <p class="project-description">
+          Created to address the confusion people carry
+          about their health by explaining how different
+          healthcare traditions view the same concern.
         </p>
 
-      </div>
+        <!-- Add the confirmed IHI project URL here. -->
+
+        <span class="project-status">
+          Project link pending
+        </span>
+
+      </article>
+
+
+      <!-- PROJECT 03 / RESERVED -->
+
+      <article class="project-card pending">
+
+        <div class="project-top">
+
+          <span class="project-number">03</span>
+
+          <span class="project-pixels" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+
+        </div>
+
+        <h3>Project 03</h3>
+
+        <p class="project-category">
+          AI in Healthcare • Product &amp; Research
+        </p>
+
+        <span class="project-status">In progress</span>
+
+      </article>
+
+
+      <!-- PROJECT 04 / RESERVED -->
+
+      <article class="project-card pending">
+
+        <div class="project-top">
+
+          <span class="project-number">04</span>
+
+          <span class="project-pixels" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+
+        </div>
+
+        <h3>Project 04</h3>
+
+        <p class="project-category">
+          Digital Health • Implementation &amp; Design
+        </p>
+
+        <span class="project-status">In progress</span>
+
+      </article>
 
     </div>
 
@@ -1162,53 +1088,81 @@ p {
 </section>
 
 
-<!-- PROFESSIONAL DEVELOPMENT -->
+<!-- ABOUT -->
 
-<section class="section development">
+<section id="about" class="section about">
 
   <div class="container">
 
-    <p class="section-label">05 / Professional development</p>
+    <p class="section-label">02 / About</p>
 
     <h2 class="section-title">
-      Building beyond clinical practice.
+      Clinical roots, product and AI focus.
     </h2>
 
-    <p class="body-copy">
-      I am developing the product, business and
-      technical understanding needed to work
-      across healthcare and technology teams.
-      My clinical experience remains the foundation
-      of that development.
-    </p>
+    <div class="about-grid">
 
-    <div class="capabilities">
 
-      <div class="capability-group">
+      <!-- PROFESSIONAL CREDENTIALS -->
 
-        <h3>Clinical foundation</h3>
+      <dl class="ledger">
 
-        <ul>
-          <li>Clinical reasoning</li>
-          <li>Patient communication</li>
-          <li>Healthcare workflows</li>
-          <li>Treatment planning</li>
-          <li>Healthcare problem identification</li>
-        </ul>
+        <div class="ledger-row">
 
-      </div>
+          <dt>Education</dt>
 
-      <div class="capability-group">
+          <dd>Bachelor of Dental Surgery (BDS)</dd>
 
-        <h3>Developing capabilities</h3>
+        </div>
 
-        <ul>
-          <li>Healthcare product management</li>
-          <li>UX and product discovery</li>
-          <li>Healthcare research and analytics</li>
-          <li>AI and digital health</li>
-          <li>Business and technical fundamentals</li>
-        </ul>
+        <div class="ledger-row">
+
+          <dt>Clinical Experience</dt>
+
+          <dd>3 years across hospitals, NGOs and clinics</dd>
+
+        </div>
+
+        <div class="ledger-row">
+
+          <dt>Focus Areas</dt>
+
+          <dd>
+            Healthcare research, AI in healthcare,
+            product thinking &amp; implementation
+          </dd>
+
+        </div>
+
+        <div class="ledger-row">
+
+          <dt>Independent Project Role</dt>
+
+          <dd>Creator &amp; Product Designer</dd>
+
+        </div>
+
+      </dl>
+
+
+      <!-- PROFESSIONAL INTRODUCTION -->
+
+      <div class="about-copy">
+
+        <p>
+          Three years of clinical practice across hospitals,
+          NGOs and clinics gave me practical insight into
+          clinical workflows, patient needs and the everyday
+          challenges within healthcare delivery.
+        </p>
+
+        <p>
+          My work spans healthcare research, digital health,
+          artificial intelligence, product thinking and design.
+          I examine healthcare problems through research and
+          build independent projects that translate clinical
+          understanding into practical digital solutions.
+        </p>
 
       </div>
 
@@ -1227,29 +1181,29 @@ p {
 
     <div>
 
-      <p class="section-label">06 / Get in touch</p>
+      <p class="section-label">03 / Contact</p>
 
       <h2>
-        Better healthcare begins
-        with better questions.
+        Open to conversations in healthcare,
+        AI and product.
       </h2>
 
-      <p class="body-copy">
-        I am interested in opportunities and conversations
-        at the intersection of healthcare, product,
-        research and technology.
+      <p>
+        Exploring opportunities and discussions across
+        HealthTech, clinical workflows, research and
+        product implementation.
       </p>
 
       <div class="contact-links">
-
-        <a href="mailto:drvedantiwaghe@gmail.com">
-          Email ↗
-        </a>
 
         <a href="https://www.linkedin.com/in/drvedantishah/"
            target="_blank"
            rel="noopener noreferrer">
           LinkedIn ↗
+        </a>
+
+        <a href="mailto:drvedantiwaghe@gmail.com">
+          Email ↗
         </a>
 
       </div>
@@ -1260,21 +1214,23 @@ p {
          viewBox="0 0 140 140"
          aria-hidden="true">
 
-      <g fill="#FFFFFF">
+      <g fill="#F5D9E4">
         <rect x="0" y="0" width="22" height="22"/>
         <rect x="28" y="0" width="22" height="22"/>
         <rect x="28" y="28" width="22" height="22"/>
         <rect x="56" y="28" width="22" height="22"/>
-        <rect x="56" y="56" width="22" height="22"/>
         <rect x="84" y="56" width="22" height="22"/>
+        <rect x="112" y="84" width="22" height="22"/>
+      </g>
+
+      <g fill="#E4A5BD">
+        <rect x="56" y="56" width="22" height="22"/>
         <rect x="84" y="84" width="22" height="22"/>
       </g>
 
-      <g fill="#A33D65">
-        <rect x="56" y="56" width="22" height="22"/>
-        <rect x="84" y="84" width="22" height="22"/>
-        <rect x="112" y="112" width="22" height="22"/>
-      </g>
+      <rect x="112" y="112"
+            width="22" height="22"
+            fill="#9E3B62"/>
 
     </svg>
 
@@ -1291,9 +1247,11 @@ p {
 
   <div class="container footer-content">
 
-    <span>DR. VEDANTI SHAH</span>
+    <span>© 2026 Dr. Vedanti Shah</span>
 
-    <span>HEALTHCARE × PRODUCT × RESEARCH</span>
+    <a class="back-top" href="#home">
+      Back to top ↑
+    </a>
 
   </div>
 
