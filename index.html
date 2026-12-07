@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 
@@ -804,6 +805,223 @@ h1, h2, h3 {
   * {
     transition: none !important;
   }
+}
+
+/* ======================================
+   FINAL TYPOGRAPHY SYSTEM
+====================================== */
+
+:root {
+  --heading: 'Fraunces', Georgia, serif;
+  --body: 'Manrope', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --muted: #242124;
+}
+
+
+/* BASE TYPOGRAPHY */
+
+body {
+  font-size: 19.5px;
+  line-height: 1.75;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+
+/* NAVIGATION */
+
+.brand {
+  font-family: var(--heading);
+  font-size: 21.5px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  font-family: var(--body);
+  font-size: 17.5px;
+  font-weight: 500;
+}
+
+
+/* HERO */
+
+.hero h1 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--rose);
+}
+
+/* Keep the entire headline magenta-pink */
+
+.hero h1 span {
+  color: inherit;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.hero-description {
+  font-size: 21.5px;
+  color: var(--muted);
+}
+
+
+/* BUTTONS */
+
+.button,
+.button-secondary {
+  font-family: var(--body);
+  font-size: 17.5px;
+  font-weight: 600;
+}
+
+
+/* SECTION TYPOGRAPHY */
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.section-title {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+.section-description {
+  font-size: 20.5px;
+  color: var(--muted);
+}
+
+
+/* PROJECTS */
+
+.project-card h3 {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+/* Preserve the original placeholder heading colour */
+
+.project-card.pending h3 {
+  color: #685A63;
+}
+
+.project-number {
+  font-family: var(--mono);
+  font-size: 15.5px;
+}
+
+.project-category {
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+.project-description {
+  font-size: 18.5px;
+  color: var(--muted);
+}
+
+.project-link {
+  font-family: var(--body);
+  font-size: 17.5px;
+}
+
+.project-status {
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+
+/* ABOUT SECTION */
+
+.ledger dt {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.ledger dd {
+  font-family: var(--body);
+  font-size: 18.5px;
+  font-weight: 500;
+}
+
+.about-copy {
+  font-size: 20.5px;
+  color: var(--muted);
+}
+
+
+/* CONTACT */
+
+.contact h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+.contact p:not(.section-label) {
+  font-size: 20.5px;
+  color: var(--muted);
+}
+
+.contact-links a {
+  font-size: 18.5px;
+}
+
+
+/* FOOTER */
+
+.footer-content,
+.back-top {
+  font-size: 15.5px;
+}
+
+
+/* MOBILE TYPOGRAPHY */
+
+@media (max-width: 600px) {
+
+  .brand {
+    font-size: 20.5px;
+  }
+
+  .nav-links a {
+    font-size: 16.5px;
+  }
+
+  .hero-tag {
+    font-size: 13.5px;
+  }
+
+  .hero-description {
+    font-size: 19.5px;
+  }
+
+  .button,
+  .button-secondary {
+    font-size: 16.5px;
+  }
+
+  .section-description {
+    font-size: 19.5px;
+  }
+
+  .about-copy {
+    font-size: 19.5px;
+  }
+
+  .contact p:not(.section-label) {
+    font-size: 19.5px;
+  }
+
 }
 
 </style>
