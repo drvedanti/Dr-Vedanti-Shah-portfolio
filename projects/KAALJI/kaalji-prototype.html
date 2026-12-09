@@ -1,134 +1,4 @@
 
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KAALJI V2 — Care Capacity Intelligence</title>
-<meta name="description" content="Evidence-first care-capacity decision-support prototype. Separates observed evidence, derived measures, hypotheses and data gaps.">
-
-<style>
-:root{--ink:#171717;--muted:#555;--soft:#777;--paper:#fff;--panel:#fff;--line:#e7e7e7;--shade:#f4f4f4;--black:#111;--radius:18px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
-button,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:var(--ink)}
-.top{border-bottom:1px solid var(--line);background:#fff}
-.topin,.wrap{max-width:1160px;margin:auto;padding:16px 28px}
-.topin{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{background:#111;color:#fff;border-radius:10px;padding:7px 12px;font-weight:900}
-.brand b{letter-spacing:.18em;font-size:13px}
-.brand small{display:block;color:var(--muted);font-size:12px}
-.status{font-size:12px;color:var(--muted)}
-.hero{padding:76px 0 58px;display:block}
-.eyebrow,.label,.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:#555}
-h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 22px;max-width:820px}
-.hero p{font-size:19px;line-height:1.6;color:#444;max-width:760px;margin:0}
-.tag{display:inline-block;margin-top:22px;font-size:12px;font-weight:700;color:#444;border:1px solid #d8d8d8;border-radius:99px;padding:7px 12px}
-.section{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:24px 0 20px}
-.section h2{font-size:30px;line-height:1.15;letter-spacing:-.035em;margin:8px 0 0}
-.section p{max-width:440px;color:#555;font-size:14px;margin:0}
-.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
-.panel{border:1px solid var(--line);border-radius:18px;background:#fff}
-.controls{padding:24px;position:sticky;top:18px}
-.fieldgroup{margin-bottom:20px}
-.label{display:block;margin-bottom:8px;color:#555}
-select,textarea{width:100%;background:#fff;border:1px solid #cfcfcf;border-radius:10px;padding:13px 14px;color:#171717;font-size:15px}
-textarea{min-height:82px;resize:vertical}
-select:focus,textarea:focus,button:focus-visible{outline:3px solid #777;outline-offset:2px}
-.presets{display:grid;gap:7px}
-.preset{background:#fff;border:1px solid #ddd;border-radius:9px;padding:10px 12px;text-align:left;font-size:13px;color:#222}
-.preset.active,.preset:hover{background:#f0f0f0;border-color:#888;color:#111}
-.run{width:100%;border:0;background:#111;color:#fff;border-radius:10px;padding:15px;font-weight:800;font-size:15px}
-.note{font-size:12px;line-height:1.5;color:#555;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
-.result{overflow:hidden}
-.rhead{padding:26px 28px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:18px}
-.rhead h3{font-size:27px;line-height:1.2;letter-spacing:-.03em;margin:7px 0 0}
-.badge{border:1px solid #d7d7d7;border-radius:99px;padding:7px 10px;font-size:10px;font-weight:800;white-space:nowrap;background:#f3f3f3;color:#222}
-.answer{margin:22px 28px;padding:18px 20px;background:#f2f2f2;border-left:3px solid #222;border-radius:0 10px 10px 0;font-size:17px;line-height:1.5}
-.block{padding:0 28px 22px}
-.blockhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
-.blockhead b{font-size:16px}
-.blockhead span{font-size:12px;color:#666}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:14px}
-.ev{border:1px solid #dedede;border-radius:12px;padding:17px;background:#fff}
-.kind{font-size:10px;font-weight:800;letter-spacing:.12em;color:#555}
-.real,.derived,.hyp,.gap{color:#333}
-.metric{font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.04em;margin:8px 0}
-.desc{font-size:15px;line-height:1.45;color:#222}
-.meta{font-size:12px;line-height:1.45;color:#666;margin-top:9px}
-.src{font-size:12px;display:inline-block;margin-top:10px;font-weight:700;text-decoration:underline}
-.user-context{font-size:10px;letter-spacing:.14em;font-weight:800;color:#555;margin:2px 0 8px}
-.entry-help{font-size:14px;line-height:1.5;color:#444;margin:0 0 18px}
-.geonote{font-size:12px;line-height:1.5;color:#555;margin-top:9px}
-.details{margin:0 28px 24px;border-top:1px solid var(--line);padding-top:14px}
-.details summary{cursor:pointer;font-size:14px;font-weight:700;color:#333;padding:8px 0}
-.checks{display:grid;gap:8px;padding:10px 0}
-.check{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);padding:11px;border-radius:10px;font-size:13px}
-.ico{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#222;font-weight:800}
-.check em{font-style:normal;font-size:10px;font-weight:800;color:#555}
-.signal{font-size:20px;font-weight:800;color:#111;padding-top:15px}
-.explain{font-size:14px;color:#555;margin:7px 0 0}
-.taxgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:10px}
-.tax{border:1px solid #ddd;border-radius:9px;padding:12px;background:#f5f5f5;font-size:12px;color:#444}
-.tax b{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:5px}
-.reasons{font-size:13px;padding-left:20px;color:#444}
-.reasons li{margin:7px 0}
-.next{background:#111;color:#fff;border-radius:12px;padding:20px;font-size:16px;line-height:1.5;margin-top:12px}
-.next b{font-size:10px;letter-spacing:.14em;color:#ccc}
-.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.arch article{border:1px solid var(--line);border-radius:13px;padding:20px;background:#fff}
-.arch h3{font-size:18px;margin:0 0 7px}
-.arch p,.arch li{font-size:14px;color:#555}
-.arch ul{padding-left:18px}
-.arch li{margin:6px 0}
-.proof{margin-top:20px;border-top:1px solid var(--line);padding:22px 0}
-.proof p{font-size:13px;color:#555;max-width:760px}
-.proof b{font-size:17px;line-height:1.5;display:block;max-width:850px}
-footer{margin:24px 0 0;border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:15px;color:#666;font-size:12px}
-.hidden{display:none}
-
-@media(max-width:900px){
-.hero{grid-template-columns:1fr;gap:28px;padding:52px 0 38px}
-.layout{grid-template-columns:1fr}
-.controls{position:static}
-.arch{grid-template-columns:1fr}
-.taxgrid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:600px){
-.topin,.wrap{padding-left:16px;padding-right:16px}
-.status{display:none}
-.hero{padding:38px 0 30px}
-h1{font-size:44px}
-.hero p{font-size:17px}
-.section{display:block}
-.section p{margin-top:10px}
-.cards{grid-template-columns:1fr}
-.rhead{display:block}
-.badge{display:inline-block;margin-top:12px}
-.block{padding-left:18px;padding-right:18px}
-.answer{margin:18px}
-.details{margin-left:18px;margin-right:18px}
-footer{display:block}
-footer span{display:block;margin:5px 0}
-}
-</style>
-</head>
-
-<body>
-<header class="top">
-<div class="topin">
-<div class="brand">
-<div class="mark">K</div>
-<div><b>KAALJI</b><small>From care need to care delivered</small></div>
-</div>
-</div>
-</header>
-
-<main class="wrap">
 <section class="hero">
 <div>
 <div class="eyebrow">India 2050 · Care capacity</div>
@@ -136,151 +6,26 @@ footer span{display:block;margin:5px 0}
 <p>KAALJI helps teams understand what happens between caregiver training and care delivered—and where the evidence breaks.</p>
 </div>
 </section>
-
-<div class="section">
-<div>
-<div class="eyebrow">Interactive investigation</div>
-<h2>What would you like to understand about care capacity?</h2>
-</div>
-</div>
-
-<section class="layout">
-<aside class="panel controls">
-<div class="fieldgroup">
-<label class="label" for="geo">Geography</label>
-<select id="geo">
-<option value="India">India</option>
-<option value="Tamil Nadu">Tamil Nadu</option>
-<option value="Telangana">Telangana</option>
-<option value="Maharashtra" selected>Maharashtra</option>
-<option value="Gujarat">Gujarat</option>
-</select>
-<div class="geonote" id="geoNote">Living alone + living with spouse among adults 60+ (LASI Table 14.4). Contextual proxy only; not a direct measure of available family support.</div>
-</div>
-
-<div class="fieldgroup">
-<div class="user-context">FOR ELDER-CARE PROGRAMME TEAMS</div>
-<p class="entry-help">Choose the issue you need to understand. KAALJI will organise the available evidence and show what is still unknown.</p>
-<label class="label" for="investigation">What do you need to understand?</label>
-<select id="investigation">
+<div class="section"><div><div class="eyebrow">Interactive investigation</div><h2>What would you like to understand about care capacity?</h2></div></div>
+<section class="layout"><aside class="panel controls"><div class="fieldgroup"><label class="label" for="geo">Geography</label><select id="geo"><option value="India">India</option><option value="Tamil Nadu">Tamil Nadu</option><option value="Telangana">Telangana</option><option value="Maharashtra" selected>Maharashtra</option><option value="Gujarat">Gujarat</option></select><div class="geonote" id="geoNote">Living alone + living with spouse among adults 60+ (LASI Table 14.4). Contextual proxy only; not a direct measure of available family support.</div></div><div class="fieldgroup"><div class="user-context">FOR ELDER-CARE PROGRAMME TEAMS</div><p class="entry-help">Choose the issue you need to understand. KAALJI will organise the available evidence and show what is still unknown.</p><label class="label" for="investigation">What do you need to understand?</label><select id="investigation">
 <option value="shortage">Is there enough caregiver capacity?</option>
 <option value="training">What happens after caregiver training?</option>
 <option value="registry">How does caregiver registration help?</option>
 <option value="household">What can household patterns tell us?</option>
 <option value="compare">Can care needs be compared with training numbers?</option>
-</select>
-</div>
-
-<button class="run" id="run">View evidence</button>
-<div class="note"><b>Privacy:</b> This demo runs locally. No patient information is collected or sent to a server.</div>
-</aside>
-
-<article class="panel result" aria-live="polite">
-<div class="rhead">
-<div>
-<div class="kicker">KAALJI investigation</div>
-<h3 id="resultTitle">Does India have enough caregivers?</h3>
-</div>
-<div id="badge" class="badge limited">EVIDENCE STRENGTH · LIMITED</div>
-</div>
-
-<div class="answer" id="answer"><b>Current answer:</b> The available evidence does not establish whether India has enough caregivers.</div>
-
-<div class="block">
-<div class="blockhead">
-<b>What the evidence shows</b>
-<span>Each figure keeps its source and context</span>
-</div>
-<div class="cards" id="cards"></div>
-<details class="details hidden" id="moreEvidence">
-<summary>See additional evidence</summary>
-<div class="cards" id="extraCards"></div>
-</details>
-</div>
-
-<details class="details">
-<summary>Why can’t we be more certain?</summary>
-<div class="checks" id="checks"></div>
-<div class="blockhead"><b>What this means</b></div>
-<div class="signal" id="signal"></div>
-<p class="explain" id="explain"></p>
-<div class="blockhead"><b>How to read these findings</b></div>
-<div class="taxgrid" id="taxonomy"></div>
-<div class="blockhead"><b>Why KAALJI reached this answer</b></div>
-<ul class="reasons" id="reasons"></ul>
-</details>
-
-<div class="block">
-<div class="blockhead"><b>What would help next?</b></div>
-<div class="next">
-<b>THE NEXT STEP</b>
-<div id="next" style="margin-top:7px"></div>
-</div>
-</div>
-</article>
-</section>
-
-<footer>
-<span>KAALJI · India 2050 — The Future of Care</span>
-<span>Prototype V2 · evidence is bounded by the sources shown</span>
-</footer>
+</select></div><button class="run" id="run">View evidence</button><div class="note"><b>Privacy:</b> This demo runs locally. No patient information is collected or sent to a server.</div></aside>
+<article class="panel result" aria-live="polite"><div class="rhead"><div><div class="kicker">KAALJI investigation</div><h3 id="resultTitle">Does India have enough caregivers?</h3></div><div id="badge" class="badge limited">EVIDENCE STRENGTH · LIMITED</div></div><div class="answer" id="answer"><b>Current answer:</b> The available evidence does not establish whether India has enough caregivers.</div>
+<div class="block"><div class="blockhead"><b>What the evidence shows</b><span>Each figure keeps its source and context</span></div><div class="cards" id="cards"></div><details class="details hidden" id="moreEvidence"><summary>See additional evidence</summary><div class="cards" id="extraCards"></div></details></div>
+<details class="details"><summary>Why can’t we be more certain?</summary><div class="checks" id="checks"></div><div class="blockhead"><b>What this means</b></div><div class="signal" id="signal"></div><p class="explain" id="explain"></p><div class="blockhead"><b>How to read these findings</b></div><div class="taxgrid" id="taxonomy"></div><div class="blockhead"><b>Why KAALJI reached this answer</b></div><ul class="reasons" id="reasons"></ul></details>
+<div class="block"><div class="blockhead"><b>What would help next?</b></div><div class="next"><b>THE NEXT STEP</b><div id="next" style="margin-top:7px"></div></div></div>
+</article></section>
+<footer><span>KAALJI · India 2050 — The Future of Care</span><span>Prototype V2 · evidence is bounded by the sources shown</span></footer>
 </main>
 
 <script>
-const src={
-lasiNeed:{
-url:'https://www.iipsindia.ac.in/sites/default/files/LASI_India_Report_2020_compressed.pdf#page=466',
-label:'IIPS / LASI Table 11.12'
-},
-lasiLiving:{
-url:'https://www.iipsindia.ac.in/sites/default/files/LASI_India_Report_2020_compressed.pdf#page=527',
-label:'IIPS / LASI Table 14.4'
-},
-pms:{
-url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2112161&lang=2&reg=3',
-label:'PIB · PM-SPECIAL FY2023–24'
-},
-shatayu:{
-url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264053&lang=1&reg=48',
-label:'PIB · SHATAYU launch'
-},
-shatayuNote:{
-url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2277755&lang=1&reg=48',
-label:'PIB · registration / geography note'
-},
-shatayuCount:{
-url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335839&lang=1&reg=48',
-label:'PIB · directory snapshot, 13 Nov 2026'
-}
-};
+const src={lasiNeed:{url:'https://www.iipsindia.ac.in/sites/default/files/LASI_India_Report_2020_compressed.pdf#page=466',label:'IIPS / LASI Table 11.12'},lasiLiving:{url:'https://www.iipsindia.ac.in/sites/default/files/LASI_India_Report_2020_compressed.pdf#page=527',label:'IIPS / LASI Table 14.4'},pms:{url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2112161&lang=2&reg=3',label:'PIB · PM-SPECIAL FY2023–24'},shatayu:{url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264053&lang=1&reg=48',label:'PIB · SHATAYU launch'},shatayuNote:{url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2277755&lang=1&reg=48',label:'PIB · registration / geography note'},shatayuCount:{url:'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335839&lang=1&reg=48',label:'PIB · directory snapshot, 13 Nov 2026'}};
 
-const geoData={
-India:{
-value:'26.0%',
-components:'5.7% living alone + 20.3% living with spouse',
-desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'
-},
-'Tamil Nadu':{
-value:'21.7%',
-components:'2.8% living alone + 18.9% living with spouse',
-desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'
-},
-Telangana:{
-value:'20.2%',
-components:'2.5% living alone + 17.7% living with spouse',
-desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'
-},
-Maharashtra:{
-value:'11.4%',
-components:'1.4% living alone + 10.0% living with spouse',
-desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'
-},
-Gujarat:{
-value:'14.3%',
-components:'1.0% living alone + 13.3% living with spouse',
-desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'
-}
-};
+const geoData={India:{value:'26.0%',components:'5.7% living alone + 20.3% living with spouse',desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'},'Tamil Nadu':{value:'21.7%',components:'2.8% living alone + 18.9% living with spouse',desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'},Telangana:{value:'20.2%',components:'2.5% living alone + 17.7% living with spouse',desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'},Maharashtra:{value:'11.4%',components:'1.4% living alone + 10.0% living with spouse',desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'},Gujarat:{value:'14.3%',components:'1.0% living alone + 13.3% living with spouse',desc:'LASI Table 14.4 · adults aged 60+ · living-arrangement context, not a direct measure of family support.'}};
 
 const commonTax=[
 ['real','REAL DATA','Directly reported source observations, within their stated definitions.'],
@@ -292,8 +37,7 @@ const commonTax=[
 const S={
 shortage:{
 q:'Does India have enough caregivers?',
-strength:'LIMITED',
-cls:'limited',
+strength:'LIMITED',cls:'limited',
 answer:'The available evidence does not establish whether India has enough caregivers.',
 checks:[
 ['warn','Geography','National need and training context exist; active local capacity is not observed','PARTIAL'],
@@ -314,8 +58,7 @@ next:'Obtain cohort- and date-aligned registration, employment, active availabil
 
 compare:{
 q:'Can LASI functional need be compared with PM-SPECIAL training volume?',
-strength:'STRONG',
-cls:'strong',
+strength:'STRONG',cls:'strong',
 answer:'They can be shown together as context, but they should not be converted into a shortage, coverage or conversion ratio.',
 checks:[
 ['pass','Geography','Both measures can be described at India level','PASS'],
@@ -336,8 +79,7 @@ next:'Define a common geography, period and denominator, then obtain need, assis
 
 training:{
 q:'What does 36,785 PM-SPECIAL trainees actually tell us?',
-strength:'STRONG',
-cls:'strong',
+strength:'STRONG',cls:'strong',
 answer:'It is evidence of workforce-pipeline activity in FY2023–24. It is not evidence of 36,785 active caregivers.',
 checks:[
 ['pass','Source definition','The figure is reported as trainees','PASS'],
@@ -359,8 +101,7 @@ next:'Link the training cohort to registration, placement/employment, active sta
 
 household:{
 q:'What does household structure tell us about family capacity?',
-strength:'MODERATE',
-cls:'moderate',
+strength:'MODERATE',cls:'moderate',
 answer:'Household structure can be used as a proxy to frame questions about informal support. It cannot establish whether a person has a caregiver or whether family support is available.',
 checks:[
 ['pass','Population','The figures refer to adults aged 60+','PASS'],
@@ -381,8 +122,7 @@ next:'Pair household-structure context with direct measures of help received, he
 
 registry:{
 q:'What does SHATAYU add to the care-capacity picture?',
-strength:'MODERATE',
-cls:'moderate',
+strength:'MODERATE',cls:'moderate',
 answer:'SHATAYU adds a national caregiver directory and registration/discoverability layer. PIB reported 30,151 caregiver profiles on 13 November 2026. This is a dated directory count; the release does not establish that every listed profile is currently active, contactable, employed or accepting work.',
 checks:[
 ['pass','Platform function','Government describes a caregiver dashboard and directory with state/district search and callback requests','PASS'],
@@ -403,15 +143,10 @@ reasons:[
 next:'Investigate dated profile status, verification/approval, callback response, engagement, placement, current hours, service geography, completed assignments, feedback and retention. Seek cohort linkage before estimating conversion.'
 }
 };
+</script>
 
 function card(kind,value,desc,meta,key){
-return `<div class="ev">
-<div class="kind ${kind}">${kind==='real'?'REPORTED DATA':kind==='derived'?'CALCULATED CONTEXT':kind==='hyp'?'TO INVESTIGATE':'NOT MEASURED'}</div>
-<div class="metric">${value}</div>
-<div class="desc">${desc}</div>
-<div class="meta">${meta}</div>
-${key?`<a class="src" href="${src[key].url}" target="_blank" rel="noopener">Source · ${src[key].label}</a>`:''}
-</div>`;
+return `<div class="ev"><div class="kind ${kind}">${kind==='real'?'REPORTED DATA':kind==='derived'?'CALCULATED CONTEXT':kind==='hyp'?'TO INVESTIGATE':'NOT MEASURED'}</div><div class="metric">${value}</div><div class="desc">${desc}</div><div class="meta">${meta}</div>${key?`<a class="src" href="${src[key].url}" target="_blank" rel="noopener">Source · ${src[key].label}</a>`:''}</div>`;
 }
 
 function render(id){
