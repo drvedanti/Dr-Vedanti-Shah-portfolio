@@ -55,6 +55,323 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display
 .hidden{display:none!important}
 @media(max-width:980px){.hero{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.controls{position:static}.arch{grid-template-columns:1fr}.taxonomy{grid-template-columns:1fr 1fr}.proof{align-items:flex-start;flex-direction:column}.status .privacy{display:none}}
 @media(max-width:640px){.shell,.topbar-inner{padding-left:16px;padding-right:16px}.hero{padding-top:48px}.hero p{font-size:17px}.evidence-grid{grid-template-columns:1fr}.result-head{flex-direction:column}.taxonomy{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column}}
+  
+/* KAALJI V2 — REFINED VISUAL SYSTEM */
+
+:root {
+  --ink: #171717;
+  --muted: #666666;
+  --paper: #ffffff;
+  --card: #ffffff;
+  --line: #dedede;
+  --deep: #292929;
+  --deep-2: #444444;
+  --accent: #777777;
+  --real: #444444;
+  --derived: #666666;
+  --hyp: #777777;
+  --gap: #999999;
+  --soft-real: #f2f2f2;
+  --soft-derived: #f2f2f2;
+  --soft-hyp: #f2f2f2;
+  --soft-gap: #f2f2f2;
+  --shadow: 0 8px 28px rgba(0,0,0,.045);
+  --radius: 12px;
+}
+
+body {
+  font-size: 17px;
+  line-height: 1.65;
+  background: #fff;
+  color: #171717;
+}
+
+.topbar {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #dedede;
+}
+
+.mark {
+  background: #222;
+  border-radius: 6px;
+}
+
+.brand-copy b { font-size: 16px; }
+.brand-copy span { font-size: 14px; }
+.status { font-size: 14px; }
+
+.hero {
+  padding: 64px 0 42px;
+  gap: 48px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  color: #555;
+  letter-spacing: .09em;
+}
+
+h1 {
+  font-size: clamp(45px, 5.5vw, 70px);
+}
+
+.hero p {
+  font-size: 21px;
+  line-height: 1.65;
+  color: #444;
+}
+
+.hero-note {
+  background: #f3f3f3;
+  color: #171717;
+  border: 1px solid #dedede;
+  box-shadow: none;
+}
+
+.hero-note .small,
+.hero-note p {
+  color: #555;
+}
+
+.hero-note strong { font-size: 25px; }
+
+.tagline {
+  border-radius: 5px;
+  background: #f5f5f5;
+  border-color: #dedede;
+  font-size: 14px;
+}
+
+.tagline i { background: #777; }
+
+.section-title {
+  margin: 52px 0 22px;
+  align-items: flex-end;
+}
+
+.section-title h2 { font-size: 31px; }
+
+.section-title p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.workspace {
+  grid-template-columns: 350px minmax(0,1fr);
+  gap: 22px;
+}
+
+.panel {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.controls { padding: 25px; }
+
+.label {
+  font-size: 14px;
+  letter-spacing: .07em;
+}
+
+.field {
+  background: #fff;
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+.field:focus {
+  outline: 2px solid #bbb;
+  border-color: #777;
+}
+
+.preset {
+  border-radius: 6px;
+  padding: 13px;
+  font-size: 15px;
+  color: #292929;
+}
+
+.preset:hover,
+.preset.active {
+  border-color: #777;
+  background: #f1f1f1;
+  color: #171717;
+}
+
+.run {
+  background: #222;
+  border-radius: 6px;
+  font-size: 16px;
+  padding: 15px;
+}
+
+.run:hover { background: #444; }
+
+.security-note {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.result-head { padding: 26px 28px 22px; }
+
+.result-head h3 { font-size: 27px; }
+
+.kicker,
+.strength {
+  font-size: 13px;
+}
+
+.strength,
+.strength.limited,
+.strength.strong,
+.strength.moderate {
+  color: #444;
+  background: #f4f4f4;
+  border-color: #ddd;
+  border-radius: 5px;
+}
+
+.answer { padding: 24px 28px 10px; }
+
+.answer-callout {
+  background: #f4f4f4;
+  border-left: 3px solid #777;
+  border-radius: 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.steps { padding: 12px 28px 28px; }
+
+.step {
+  border-radius: 7px;
+}
+
+.step-head {
+  padding: 16px;
+  background: #f7f7f7;
+}
+
+.step-head b { font-size: 16px; }
+.step-head span { font-size: 14px; }
+
+.step-body { padding: 17px; }
+
+.evidence-grid { gap: 12px; }
+
+.evidence-card {
+  border-radius: 7px;
+  padding: 17px;
+}
+
+.evidence-card .type {
+  font-size: 12px;
+  letter-spacing: .07em;
+}
+
+.metric { font-size: 27px; }
+
+.metric-text {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.meta,
+.source-link {
+  font-size: 14px;
+}
+
+.source-link {
+  color: #333;
+  border-color: #999;
+}
+
+.compatibility { gap: 9px; }
+
+.check {
+  font-size: 15px;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.check em { font-size: 12px; }
+
+.tax {
+  background: #f5f5f5 !important;
+  border-color: #ddd;
+  border-radius: 6px;
+  padding: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tax b {
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.next-investigation {
+  background: #f1f1f1;
+  color: #171717;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 19px;
+}
+
+.next-investigation small { color: #555; }
+.next-investigation p { font-size: 17px; }
+
+.reason-list {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+footer {
+  font-size: 14px;
+  color: #666;
+  padding: 22px 0;
+}
+
+/* Mobile readability */
+@media(max-width:980px) {
+  .workspace { grid-template-columns: 1fr; }
+  .controls { position: static; }
+}
+
+@media(max-width:640px) {
+  .shell,
+  .topbar-inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero { padding-top: 42px; }
+
+  .hero p { font-size: 19px; }
+
+  .section-title h2 { font-size: 27px; }
+
+  .section-title p { font-size: 16px; }
+
+  .result-head h3 { font-size: 23px; }
+
+  .answer-callout { font-size: 17px; }
+
+  .step-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .taxonomy { grid-template-columns: 1fr; }
+
+  footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -161,22 +478,65 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
   </section>
 
-  <div class="section-title">
-    <div><div class="eyebrow">Responsibility boundaries</div><h2>AI is a capability inside KAALJI, not the source of truth.</h2></div>
-    <p>The prototype separates language-heavy assistance from reproducible evidence rules and consequential human judgment.</p>
+  
+<div class="section-title">
+  <div>
+    <div class="eyebrow">How to read the findings</div>
+    <h2>What we know, and what still needs investigation.</h2>
   </div>
-  <section class="arch">
-    <article class="arch-card ai"><h3>AI assists</h3><p>Useful where the task is language, synthesis or exploration.</p><ul><li>Find and summarize relevant evidence</li><li>Explain source-supported signals</li><li>Surface candidate hypotheses</li><li>Translate natural-language questions into retrieval</li></ul></article>
-    <article class="arch-card rules"><h3>Data system decides</h3><p>Reproducible logic should not depend on generative judgment.</p><ul><li>Source provenance and metadata</li><li>Compatibility checks</li><li>Calculations and scenario math</li><li>Evidence labels and audit trail</li></ul></article>
-    <article class="arch-card human"><h3>Human remains responsible</h3><p>The product supports investigation; it does not make consequential decisions.</p><ul><li>Interpret competing explanations</li><li>Choose what evidence to pursue</li><li>Make programme or policy decisions</li><li>Make any clinical or patient-level decision</li></ul></article>
-  </section>
+  <p>
+    KAALJI separates reported information from interpretation
+    and highlights where additional evidence is needed.
+  </p>
+</div>
+
+<section class="arch">
+  <article class="arch-card">
+    <h3>Reported evidence</h3>
+    <p>Information available in published sources.</p>
+    <ul>
+      <li>Research findings</li>
+      <li>Government programme figures</li>
+      <li>Published registry information</li>
+    </ul>
+  </article>
+
+  <article class="arch-card">
+    <h3>What it may indicate</h3>
+    <p>Connections and possible explanations that need examination.</p>
+    <ul>
+      <li>Patterns across evidence</li>
+      <li>Potential constraints</li>
+      <li>Questions for further research</li>
+    </ul>
+  </article>
+
+  <article class="arch-card">
+    <h3>What is still missing</h3>
+    <p>Information needed before stronger conclusions can be drawn.</p>
+    <ul>
+      <li>Active workforce availability</li>
+      <li>Employment and retention</li>
+      <li>Care actually delivered</li>
+    </ul>
+  </article>
+</section>
+
 
   <section class="proof">
     <div>
       <div class="eyebrow">Proof of work</div>
       <h3>Built from a traceable research and product chain.</h3>
       <p>This demo is one layer of a larger portfolio project: evidence register → analytical workbook → care-capacity framework → decision log → product requirements → prototype → validation plan.</p>
-      <div class="pillrow"><span class="pill">REAL DATA</span><span class="pill">DERIVED</span><span class="pill">HYPOTHESIS</span><span class="pill">DATA GAP</span><span class="pill">Compatibility gate</span><span class="pill">Validation not yet run</span></div>
+     
+<div class="pillrow">
+  <span class="pill">Published evidence</span>
+  <span class="pill">Analytical framework</span>
+  <span class="pill">Research hypotheses</span>
+  <span class="pill">Evidence gaps</span>
+  <span class="pill">Validation pathway</span>
+</div>
+
     </div>
     <div class="prototype-badge">PROPOSED / ILLUSTRATIVE</div>
   </section>
@@ -319,8 +679,8 @@ function render(s){
   badge.textContent='EVIDENCE STRENGTH · '+s.strength;
   document.getElementById('answerCallout').innerHTML='<b>Current answer:</b> '+s.answer;
   document.getElementById('evidenceGrid').innerHTML=s.evidence.map(e=>{
-    const cls=e[0]==='REAL DATA'?'real':e[0]==='DERIVED'?'derived':e[0]==='HYPOTHESIS'?'hyp':'gap';
-    return `<div class="evidence-card"><div class="type ${cls}">${e[0]}</div><div class="metric">${e[1]}</div><div class="metric-text">${e[2]}</div><div class="meta">${e[3]}</div>${sourceAnchor(e[4])}</div>`
+    const cls=e[0]==='REAL DATA'?'real':e[0]==='DERIVED'?'derived':e[0]==='HYPOTHESIS'?'hyp':'gap'; 
+return `<div class="evidence-card"><div class="type ${cls}">${friendlyLabel(e[0])}</div><div class="metric">${e[1]}</div><div class="metric-text">${e[2]}</div><div class="meta">${e[3]}</div>${sourceAnchor(e[4])}</div>`
   }).join('');
   document.getElementById('compatibility').innerHTML=s.checks.map(c=>{
     const icon=c[0]==='pass'?'✓':c[0]==='warn'?'!':'×';
@@ -328,7 +688,7 @@ function render(s){
   }).join('');
   document.getElementById('signalText').textContent=s.signal;
   document.getElementById('signalExplanation').textContent=s.explain;
-  document.getElementById('taxonomy').innerHTML=s.taxonomy.map(t=>`<div class="tax ${t[0]}"><b>${t[1]}</b>${t[2]}</div>`).join('');
+  document.getElementById('taxonomy').innerHTML=s.taxonomy.map(t=>`<div class="tax ${t[0]}"><b>${friendlyLabel(t[1])}</b>${t[2]}</div>`).join('');
   document.getElementById('strengthReasons').innerHTML=s.reasons.map(r=>`<li>${r}</li>`).join('');
   document.getElementById('nextInvestigation').textContent=s.next;
 }
