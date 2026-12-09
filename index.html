@@ -1,197 +1,1425 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dr. Vedanti Shah — Healthcare × Product × Technology</title>
-  <link rel="stylesheet" href="styles.css">
+
+  <title>Dr. Vedanti Shah — Healthcare, Research & Digital Health</title>
+
+  <meta name="description" content="Dr. Vedanti Shah, healthcare professional working at the intersection of clinical experience, healthcare research, AI and product design.">
+
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ======================================
+   01 / DESIGN SYSTEM
+====================================== */
+
+:root {
+  --white: #FFFFFF;
+  --blush: #FFF6F9;
+  --petal: #F5D9E4;
+  --pink: #E4A5BD;
+  --rose: #9E3B62;
+
+  --ink: #30242B;
+  --muted: #685A63;
+  --line: #EEDCE4;
+
+  --heading: 'Bricolage Grotesque', Arial, sans-serif;
+  --body: 'Instrument Sans', Arial, sans-serif;
+  --mono: 'Space Mono', monospace;
+
+  --width: 1200px;
+  --gutter: 40px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--petal);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 5px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: 96px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+
+  font-family: var(--mono);
+  color: var(--rose);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--rose);
+}
+
+.section-title {
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+.section-description {
+  max-width: 630px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+
+/* ======================================
+   02 / NAVIGATION
+====================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -.035em;
+}
+
+.brand-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  gap: 2px;
+}
+
+.brand-mark span {
+  width: 6px;
+  height: 6px;
+  background: var(--rose);
+}
+
+.brand-mark span:nth-child(2) {
+  background: var(--pink);
+}
+
+.brand-mark span:nth-child(3) {
+  background: var(--petal);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  position: relative;
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--rose);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 1px;
+  background: var(--rose);
+  transition: width .2s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+/* ======================================
+   03 / HERO
+====================================== */
+
+.hero {
+  padding-block: 100px 90px;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-tag {
+  margin-bottom: 26px;
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: .065em;
+}
+
+.hero h1 {
+  max-width: 800px;
+  font-size: clamp(44px, 6.2vw, 82px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--rose);
+}
+
+.hero-description {
+  max-width: 650px;
+  margin-top: 30px;
+
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+
+  padding: 12px 23px;
+  background: var(--rose);
+  color: var(--white);
+  border: 1px solid var(--rose);
+
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease;
+}
+
+.button:hover {
+  background: var(--white);
+  color: var(--rose);
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+
+  padding: 12px 23px;
+  border: 1px solid var(--line);
+  background: var(--white);
+
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rose);
+  transition: background .2s ease;
+}
+
+.button-secondary:hover {
+  background: var(--blush);
+}
+
+.hero-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ======================================
+   04 / PROJECTS
+====================================== */
+
+.projects {
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+.projects-heading {
+  margin-bottom: 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 310px;
+  padding: 30px;
+
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  background: var(--white);
+  transition: background .2s ease;
+}
+
+.project-card:hover {
+  background: var(--blush);
+}
+
+.project-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.project-number {
+  font-family: var(--mono);
+  color: var(--rose);
+  font-size: 12px;
+}
+
+.project-pixels {
+  display: grid;
+  grid-template-columns: repeat(3, 7px);
+  gap: 3px;
+}
+
+.project-pixels span {
+  width: 7px;
+  height: 7px;
+  background: var(--petal);
+  transition: background .2s ease;
+}
+
+.project-pixels span:nth-child(3) {
+  background: var(--pink);
+}
+
+.project-pixels span:nth-child(5) {
+  background: var(--rose);
+}
+
+.project-card:hover .project-pixels span:nth-child(2) {
+  background: var(--pink);
+}
+
+.project-card h3 {
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.project-category {
+  margin-top: 12px;
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.project-description {
+  max-width: 430px;
+  margin-top: 18px;
+  margin-bottom: 24px;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-bottom: 3px;
+
+  color: var(--rose);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--pink);
+}
+
+.project-link:hover {
+  border-color: var(--rose);
+}
+
+.project-status {
+  margin-top: auto;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.project-card.pending {
+  background: #FFFCFD;
+}
+
+.project-card.pending h3 {
+  color: var(--muted);
+}
+
+
+/* ======================================
+   05 / ABOUT
+====================================== */
+
+.about {
+  background: var(--blush);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about .section-title {
+  max-width: 750px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 80px;
+  align-items: start;
+  margin-top: 42px;
+}
+
+.ledger {
+  margin: 0;
+  border-top: 1px solid var(--pink);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger dt {
+  margin: 0;
+  padding-top: 3px;
+
+  color: var(--rose);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.ledger dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.about-copy {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.about-copy p + p {
+  margin-top: 24px;
+}
+
+
+/* ======================================
+   06 / CONTACT
+====================================== */
+
+.contact {
+  background: var(--white);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 50px;
+}
+
+.contact h2 {
+  max-width: 850px;
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.contact p:not(.section-label) {
+  max-width: 630px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.contact-links a {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pink);
+  color: var(--rose);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-links a:hover {
+  border-color: var(--rose);
+}
+
+.contact-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ======================================
+   07 / FOOTER
+====================================== */
+
+.footer {
+  background: var(--blush);
+  border-top: 1px solid var(--line);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-block: 24px;
+
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.back-top {
+  font-size: 12px;
+  color: var(--rose);
+}
+
+
+/* ======================================
+   08 / TABLET
+====================================== */
+
+@media (max-width: 900px) {
+
+  :root {
+    --gutter: 28px;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 25px;
+  }
+
+  .hero {
+    padding-block: 80px 75px;
+  }
+
+  .section {
+    padding-block: 75px;
+  }
+
+  .about-grid {
+    gap: 40px;
+  }
+
+  .ledger-row {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .project-card {
+    padding: 25px;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 25px;
+  }
+}
+
+
+/* ======================================
+   09 / MOBILE
+====================================== */
+
+@media (max-width: 600px) {
+
+  :root {
+    --gutter: 22px;
+  }
+
+  html {
+    scroll-padding-top: 115px;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-block: 16px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .nav-links {
+    gap: 25px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding-block: 65px 55px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-tag {
+    margin-bottom: 22px;
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(39px, 10.5vw, 57px);
+  }
+
+  .hero-description {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .hero-art {
+    width: 105px;
+    justify-self: end;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .button,
+  .button-secondary {
+    padding: 12px 17px;
+    font-size: 13px;
+  }
+
+  .section {
+    padding-block: 62px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .section-description {
+    font-size: 16px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 265px;
+    padding: 24px;
+  }
+
+  .project-top {
+    margin-bottom: 24px;
+  }
+
+  .project-card h3 {
+    font-size: 36px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    margin-top: 30px;
+  }
+
+  .ledger-row {
+    grid-template-columns: 95px minmax(0, 1fr);
+  }
+
+  .about-copy {
+    font-size: 16px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .contact h2 {
+    font-size: 36px;
+  }
+
+  .contact-art {
+    width: 90px;
+    justify-self: end;
+  }
+
+  .contact p:not(.section-label) {
+    font-size: 16px;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* ======================================
+   FINAL TYPOGRAPHY SYSTEM
+====================================== */
+
+:root {
+  --heading: 'Fraunces', Georgia, serif;
+  --body: 'Manrope', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --muted: #242124;
+}
+
+
+/* BASE TYPOGRAPHY */
+
+body {
+  font-size: 19.5px;
+  line-height: 1.75;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+
+/* NAVIGATION */
+
+.brand {
+  font-family: var(--heading);
+  font-size: 21.5px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  font-family: var(--body);
+  font-size: 17.5px;
+  font-weight: 500;
+}
+
+
+/* HERO */
+
+.hero h1 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--rose);
+}
+
+/* Keep the entire headline magenta-pink */
+
+.hero h1 span {
+  color: inherit;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.hero-description {
+  font-size: 21.5px;
+  color: var(--muted);
+}
+
+
+/* BUTTONS */
+
+.button,
+.button-secondary {
+  font-family: var(--body);
+  font-size: 17.5px;
+  font-weight: 600;
+}
+
+
+/* SECTION TYPOGRAPHY */
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.section-title {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+.section-description {
+  font-size: 20.5px;
+  color: var(--muted);
+}
+
+
+/* PROJECTS */
+
+.project-card h3 {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+/* Preserve the original placeholder heading colour */
+
+.project-card.pending h3 {
+  color: #685A63;
+}
+
+.project-number {
+  font-family: var(--mono);
+  font-size: 15.5px;
+}
+
+.project-category {
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+.project-description {
+  font-size: 18.5px;
+  color: var(--muted);
+}
+
+.project-link {
+  font-family: var(--body);
+  font-size: 17.5px;
+}
+
+.project-status {
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+
+/* ABOUT SECTION */
+
+.ledger dt {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.ledger dd {
+  font-family: var(--body);
+  font-size: 18.5px;
+  font-weight: 500;
+}
+
+.about-copy {
+  font-size: 20.5px;
+  color: var(--muted);
+}
+
+
+/* CONTACT */
+
+.contact h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+
+.contact p:not(.section-label) {
+  font-size: 20.5px;
+  color: var(--muted);
+}
+
+.contact-links a {
+  font-size: 18.5px;
+}
+
+
+/* FOOTER */
+
+.footer-content,
+.back-top {
+  font-size: 15.5px;
+}
+
+
+/* MOBILE TYPOGRAPHY */
+
+@media (max-width: 600px) {
+
+  .brand {
+    font-size: 20.5px;
+  }
+
+  .nav-links a {
+    font-size: 16.5px;
+  }
+
+  .hero-tag {
+    font-size: 13.5px;
+  }
+
+  .hero-description {
+    font-size: 19.5px;
+  }
+
+  .button,
+  .button-secondary {
+    font-size: 16.5px;
+  }
+
+  .section-description {
+    font-size: 19.5px;
+  }
+
+  .about-copy {
+    font-size: 19.5px;
+  }
+
+  .contact p:not(.section-label) {
+    font-size: 19.5px;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
-<header class="nav">
-  <a class="brand" href="#">Vedanti Shah</a>
-  <nav>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<!-- NAVIGATION -->
+
+<header class="header">
+  <div class="container nav">
+
+    <a class="brand" href="#home">
+
+      <span class="brand-mark" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+
+      Dr. Vedanti Shah
+
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </div>
 </header>
 
-<main>
+
+<main id="home">
+
+
+<!-- HERO -->
 
 <section class="hero">
-  <p class="eyebrow">Healthcare → Product → Technology</p>
 
-  <h1>
-    I understand healthcare
-    <br>
-    <em>from the inside.</em>
-  </h1>
+  <div class="container hero-layout">
 
-  <p class="hero-copy">
-    I'm Dr. Vedanti Shah, a dentist building toward product and HealthTech —
-    learning how research, technology, AI, data and business can turn
-    real-world healthcare problems into better products.
+    <div class="hero-content">
+
+      <p class="hero-tag">
+        HEALTHCARE • RESEARCH • AI &amp; PRODUCT DESIGN
+      </p>
+
+      <h1>
+        Clinical experience meets
+        <span>digital health.</span>
+      </h1>
+
+      <p class="hero-description">
+        I’m Dr. Vedanti Shah, a healthcare professional
+        with three years of clinical experience.
+        I bring clinical insight together with healthcare
+        research, AI, product thinking and design to
+        build practical digital solutions.
+      </p>
+
+      <div class="hero-actions">
+
+        <a class="button" href="#work">
+          Explore my work ↗
+        </a>
+
+        <a class="button-secondary" href="#about">
+          About
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- DECORATIVE PIXEL ART -->
+
+    <div class="hero-art" aria-hidden="true">
+
+      <svg viewBox="0 0 220 220">
+
+        <g fill="#F5D9E4">
+          <rect x="20" y="20" width="16" height="16"/>
+          <rect x="40" y="20" width="16" height="16"/>
+          <rect x="60" y="20" width="16" height="16"/>
+          <rect x="20" y="40" width="16" height="16"/>
+          <rect x="40" y="40" width="16" height="16"/>
+          <rect x="60" y="60" width="16" height="16"/>
+          <rect x="80" y="60" width="16" height="16"/>
+          <rect x="100" y="40" width="16" height="16"/>
+          <rect x="120" y="60" width="16" height="16"/>
+          <rect x="140" y="80" width="16" height="16"/>
+          <rect x="160" y="100" width="16" height="16"/>
+          <rect x="180" y="120" width="16" height="16"/>
+          <rect x="60" y="140" width="16" height="16"/>
+          <rect x="80" y="160" width="16" height="16"/>
+          <rect x="100" y="180" width="16" height="16"/>
+          <rect x="160" y="180" width="16" height="16"/>
+          <rect x="180" y="180" width="16" height="16"/>
+        </g>
+
+        <g fill="#E4A5BD">
+          <rect x="60" y="40" width="16" height="16"/>
+          <rect x="80" y="80" width="16" height="16"/>
+          <rect x="100" y="80" width="16" height="16"/>
+          <rect x="120" y="100" width="16" height="16"/>
+          <rect x="140" y="120" width="16" height="16"/>
+          <rect x="160" y="140" width="16" height="16"/>
+          <rect x="120" y="160" width="16" height="16"/>
+          <rect x="180" y="160" width="16" height="16"/>
+        </g>
+
+        <g fill="#9E3B62">
+          <rect x="80" y="100" width="16" height="16"/>
+          <rect x="100" y="100" width="16" height="16"/>
+          <rect x="100" y="120" width="16" height="16"/>
+          <rect x="120" y="120" width="16" height="16"/>
+          <rect x="120" y="140" width="16" height="16"/>
+        </g>
+
+      </svg>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="work" class="section projects">
+
+  <div class="container">
+
+    <div class="projects-heading">
+
+      <p class="section-label">01 / Projects</p>
+
+      <h2 class="section-title">My work.</h2>
+
+      <p class="section-description">
+        Independent projects across healthcare research,
+        AI, product design and digital health.
+      </p>
+
+    </div>
+
+    <div class="project-grid">
+
+
+      <!-- PROJECT 01 / CARELOOP -->
+
+      <article class="project-card">
+
+        <div class="project-top">
+
+          <span class="project-number">01</span>
+
+          <span class="project-pixels" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+
+        </div>
+
+        <h3>CareLoop</h3>
+
+        <p class="project-category">
+          Clinical Workflows • Product Design
+        </p>
+
+        <p class="project-description">
+          Designed around clinical workflows, patient needs
+          and everyday challenges in healthcare delivery,
+          translating clinical knowledge into a practical
+          digital solution.
+        </p>
+
+        
+        <a class="project-link"
+          href="https://careloop-journey-mfvpjtxss-care-loop2.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer">
+          View project ↗
+        </a>
+
+
+      </article>
+
+
+      <!-- PROJECT 02 / IHI -->
+
+      <article class="project-card">
+
+        <div class="project-top">
+
+          <span class="project-number">02</span>
+
+          <span class="project-pixels" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+
+        </div>
+
+        <h3>IHI</h3>
+
+        <p class="project-category">
+          Healthcare Research • Product &amp; Design
+        </p>
+
+        <p class="project-description">
+          Created to address the confusion people carry
+          about their health by explaining how different
+          healthcare traditions view the same concern.
+        </p>
+
+        <!-- Add the confirmed IHI project URL here. -->
+
+        
+     <a class="project-link"
+        href="https://integrative-health-intelligence-nclfueo3h-care-loop2.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer">
+        View project ↗
+     </a>
+
+
+      </article>
+
+
+      <!-- PROJECT 03 / RESERVED -->
+
+      
+<!-- PROJECT 03 / DENTAL AI RESEARCH -->
+
+<article class="project-card">
+
+  <div class="project-top">
+    <span class="project-number">03</span>
+
+    <span class="project-pixels" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </span>
+  </div>
+
+  <h3>Dental AI Research</h3>
+
+  <p class="project-category">
+    Clinical Research • Dental AI • Evidence Appraisal
   </p>
 
-  <div class="hero-links">
-    <a class="button" href="#work">Explore my work</a>
-    <a class="text-link" href="#transition">About my transition ↓</a>
-  </div>
-</section>
+  <p>
+    An independent literature-based case study evaluating
+    AI-supported dental caries identification, clinical evidence
+    and the gap between AI-generated detection and clinical
+    decision-making. Introduces the proposed Detection-to-Decision
+    (D2D) analytical framework.
+  </p>
 
-<section id="transition" class="statement">
-  <p class="section-label">The transition</p>
-
-  <div class="statement-grid">
-    <h2>
-      Clinical experience gave me proximity to problems.
-      Product thinking gives me a way to work on them.
-    </h2>
-
-    <p>
-      My transition into product didn't begin with a product job.
-      It began with seeing healthcare up close — the friction,
-      workarounds, handoffs and human details that are easy to miss
-      from a distance.
-      <br><br>
-      Now I'm deliberately building the second half of that perspective:
-      product thinking, technology, AI, data, business and the discipline
-      of turning observations into things people can actually use.
-    </p>
-  </div>
-</section>
-
-<section id="work" class="work">
-
-  <div class="section-head">
-    <div>
-      <p class="section-label">Selected work</p>
-      <h2>Building while learning.</h2>
-    </div>
-
-    <p class="section-note">
-      CareLoop is the first full case study.
-      Other projects will be added as they mature.
-    </p>
-  </div>
-
-  <a class="project-feature" href="projects/Careloop/careloop.html">
-
-    <div class="project-meta">
-      <span>01</span>
-      <span>Healthcare Product · UX · Build</span>
-    </div>
-
-    <div class="project-content">
-      <h3>CareLoop</h3>
-
-      <p class="project-tagline">
-        Keep care moving. Together.
-      </p>
-
-      <p>
-        A care-coordination product concept for families managing
-        an elderly parent's care journey — designed around keeping
-        information, responsibilities, events and follow-ups connected.
-      </p>
-
-      <span class="arrow">
-  View case study ↗
-  <a href="https://careloop-journey-4kc91ylsm-care-loop2.vercel.app/" target="_blank" rel="noopener">Live MVP ↗</a>
-      </span>
-    </div>
-
+  <a
+    href="https://raw.githubusercontent.com/drvedanti/Dr-Vedanti-Shah-portfolio/portfolio-v2-review/projects/Dental-AI-Research/Detection%20to%20Decision%20Case%20Study.pdf"
+    target="_blank"
+    rel="noopener noreferrer">
+    View research ↗
   </a>
 
-  <div class="developing-grid">
+</article>
 
-    <article class="developing">
-      <span>02 · Case study</span>
-      <h3>KAALJI — India 2050 / Future of Care</h3>
-      <p>
-        An independent investigation into India’s ageing and caregiver
-        system — tracing what happens between workforce training and care that actually reaches families.
-      </p>
-      <a class="arrow" href="projects/KAALJI/kaalji.html">View case study ↗</a>
-    </article>
 
-    <article class="developing">
-      <span>03 · Developing</span>
-      <h3>Integrative Health Intelligence</h3>
-      <p>
-        An exploration at the intersection of healthcare information,
-        intelligence and technology.
-      </p>
-    </article>
+
+      <!-- PROJECT 04 / RESERVED -->
+
+     
+<!-- PROJECT 04 / KAALJI -->
+
+<article class="project-card">
+
+  <div class="project-top">
+
+    <span class="project-number">04</span>
+
+    <span class="project-pixels" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </span>
 
   </div>
 
-</section>
+  <h3>KAALJI</h3>
 
-<section class="approach">
+  <p class="project-category">
+    Healthcare Research • Care Systems • Product Thinking
+  </p>
 
-  <p class="section-label">How I work</p>
+  <p class="project-description">
+    An independent product exploration into how caregiver
+    training becomes care delivery in India, using evidence
+    to examine the gaps between workforce capacity and care
+    reaching families.
+  </p>
 
-  <div class="approach-grid">
+  <a class="project-link" href="projects/KAALJI/kaalji.html">
+    View case study ↗
+  </a>
 
-    <div>
-      <span>01</span>
-      <h3>Observe</h3>
-      <p>Start close to the real problem and its context.</p>
-    </div>
+</article>
 
-    <div>
-      <span>02</span>
-      <h3>Frame</h3>
-      <p>Separate what is known, assumed and worth investigating.</p>
-    </div>
 
-    <div>
-      <span>03</span>
-      <h3>Build</h3>
-      <p>Turn the clearest product hypothesis into something tangible.</p>
-    </div>
-
-    <div>
-      <span>04</span>
-      <h3>Learn</h3>
-      <p>Use evidence and reflection to improve the next decision.</p>
     </div>
 
   </div>
 
 </section>
 
-<section id="about" class="about">
 
-  <p class="section-label">About</p>
+<!-- ABOUT -->
 
-  <div class="about-grid">
+<section id="about" class="section about">
 
-    <h2>
-      Healthcare professional.
-      <br>
-      Product learner.
-      <br>
-      Builder.
+  <div class="container">
+
+    <p class="section-label">02 / About</p>
+
+    <h2 class="section-title">
+      Clinical roots, product and AI focus.
     </h2>
 
-    <div>
+    <div class="about-grid">
 
-      <p>
-        I'm a dentist by training, with experience across clinical
-        and healthcare settings, now intentionally moving toward
-        Product Management, Healthcare Product, HealthTech,
-        Digital Health and AI in Healthcare.
-      </p>
 
-      <p>
-        I don't present myself as an experienced product manager.
-        This portfolio is a record of becoming one — with the work,
-        decisions and learning made visible along the way.
-      </p>
+      <!-- PROFESSIONAL CREDENTIALS -->
+
+      <dl class="ledger">
+
+        <div class="ledger-row">
+
+          <dt>Education</dt>
+
+          <dd>Bachelor of Dental Surgery (BDS)</dd>
+
+        </div>
+
+        <div class="ledger-row">
+
+          <dt>Clinical Experience</dt>
+
+          <dd>3 years across hospitals, NGOs and clinics</dd>
+
+        </div>
+
+        <div class="ledger-row">
+
+          <dt>Focus Areas</dt>
+
+          <dd>
+            Healthcare research, AI in healthcare,
+            product thinking &amp; implementation
+          </dd>
+
+        </div>
+
+        <div class="ledger-row">
+
+          <dt>Independent Project Role</dt>
+
+          <dd>Creator &amp; Product Designer</dd>
+
+        </div>
+
+      </dl>
+
+
+      <!-- PROFESSIONAL INTRODUCTION -->
+
+      <div class="about-copy">
+
+        <p>
+          Three years of clinical practice across hospitals,
+          NGOs and clinics gave me practical insight into
+          clinical workflows, patient needs and the everyday
+          challenges within healthcare delivery.
+        </p>
+
+        <p>
+          My work spans healthcare research, digital health,
+          artificial intelligence, product thinking and design.
+          I examine healthcare problems through research and
+          build independent projects that translate clinical
+          understanding into practical digital solutions.
+        </p>
+
+      </div>
 
     </div>
 
@@ -199,28 +1427,89 @@
 
 </section>
 
-<section id="contact" class="contact">
 
-  <p class="section-label">Contact</p>
+<!-- CONTACT -->
 
-  <h2>
-    Let's talk about healthcare,
-    products and the problems between them.
-  </h2>
+<section id="contact" class="section contact">
 
-  <p class="placeholder">
-  <a href="mailto:drvedantiwaghe@gmail.com">Email ↗</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/drvedantishah/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  </p>
+  <div class="container contact-layout">
+
+    <div>
+
+      <p class="section-label">03 / Contact</p>
+
+      <h2>
+        Open to conversations in healthcare,
+        AI and product.
+      </h2>
+
+      <p>
+      Exploring opportunities across HealthTech,
+      Product management, Healthcare AI, Research,
+      and Healthcare Innovation.
+     </p>
+
+      <div class="contact-links">
+
+        <a href="https://www.linkedin.com/in/drvedantishah/"
+           target="_blank"
+           rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+        <a href="mailto:drvedantiwaghe@gmail.com">
+          Email ↗
+        </a>
+
+      </div>
+
+    </div>
+
+    <svg class="contact-art"
+         viewBox="0 0 140 140"
+         aria-hidden="true">
+
+      <g fill="#F5D9E4">
+        <rect x="0" y="0" width="22" height="22"/>
+        <rect x="28" y="0" width="22" height="22"/>
+        <rect x="28" y="28" width="22" height="22"/>
+        <rect x="56" y="28" width="22" height="22"/>
+        <rect x="84" y="56" width="22" height="22"/>
+        <rect x="112" y="84" width="22" height="22"/>
+      </g>
+
+      <g fill="#E4A5BD">
+        <rect x="56" y="56" width="22" height="22"/>
+        <rect x="84" y="84" width="22" height="22"/>
+      </g>
+
+      <rect x="112" y="112"
+            width="22" height="22"
+            fill="#9E3B62"/>
+
+    </svg>
+
+  </div>
 
 </section>
 
 </main>
 
-<footer>
-  <span>Dr. Vedanti Shah</span>
-  <span>Healthcare × Product × Technology</span>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="container footer-content">
+
+    <span>© 2026 Dr. Vedanti Shah</span>
+
+    <a class="back-top" href="#home">
+      Back to top ↑
+    </a>
+
+  </div>
+
 </footer>
 
 </body>
