@@ -107,6 +107,112 @@ details p{font-size:15px;color:var(--muted);margin:12px 0 4px}
 .footer{flex-direction:column;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  
+/* FINAL KAALJI TYPOGRAPHY REFINEMENT */
+
+body { font-size: 19px; }
+
+.nav { font-size: 16px; }
+
+.eyebrow { font-size: 14px; }
+
+h2 { font-size: clamp(26px, calc(2.5vw + 3px), 33px); }
+
+.hero {
+  grid-template-columns: 1.15fr .85fr;
+  gap: 64px;
+  padding: 64px 0 54px;
+}
+
+.hero h1 {
+  font-size: clamp(46px, calc(5vw + 3px), 69px);
+}
+
+.hero h2 {
+  font-size: clamp(28px, calc(3vw + 3px), 40px);
+}
+
+.hero .intro { font-size: 20px; }
+
+.button {
+  font-size: 17px;
+  padding: 16px 23px;
+}
+
+.hero-art {
+  max-width: 440px;
+  width: 100%;
+  justify-self: end;
+  padding-left: 32px;
+}
+
+.art-caption { font-size: 17px; }
+
+.section { padding: 62px 0; }
+
+.split {
+  grid-template-columns: .9fr 1.1fr;
+  gap: 72px;
+}
+
+.copy { font-size: 19px; }
+
+.small, .legend { font-size: 16px; }
+
+.journey b { font-size: 18px; }
+
+.journey span { font-size: 15px; }
+
+.demo h2 { font-size: 32px; }
+
+.demo p { font-size: 19px; }
+
+.sampletop { font-size: 14px; }
+
+.sample h3 { font-size: 23px; }
+
+.sample .answer { font-size: 18px; }
+
+.sample-row { font-size: 16px; }
+
+.sample-row b { font-size: 15px; }
+
+.stat strong {
+  font-size: clamp(37px, calc(4vw + 3px), 51px);
+}
+
+.stat p { font-size: 18px; }
+
+.stat a { font-size: 15px; }
+
+.note, details p { font-size: 18px; }
+
+summary { font-size: 18px; }
+
+.files a { font-size: 18px; }
+
+.footer { font-size: 15px; }
+
+/* Mobile adjustments */
+@media(max-width:850px) {
+  .section { padding: 47px 0; }
+}
+
+@media(max-width:600px) {
+  .hero h1 { font-size: 51px; }
+  .hero h2 { font-size: 30px; }
+  .hero .intro { font-size: 20px; }
+  .copy { font-size: 20px; }
+  .section { padding: 42px 0; }
+  .nav { font-size: 16px; }
+  .footer { font-size: 15px; }
+}
+
+/* SVG illustration labels */
+.hero-art svg g[font-size="12"] { font-size: 15px; }
+.hero-art svg g[font-size="18"] { font-size: 21px; }
+
 </style>
 </head>
 <body>
@@ -154,10 +260,6 @@ details p{font-size:15px;color:var(--muted);margin:12px 0 4px}
 <figcaption class="art-caption">The journey from training to care delivered is not fully measured.</figcaption>
 </figure>
 </section>
-<div class="meta">
-<span>Dr. Vedanti Shah · Research, product framing &amp; prototype design</span>
-<span>Exploratory concept · Not field-validated</span>
-</div>
 <section class="section" id="problem">
 <div class="split">
 <div><p class="eyebrow">The problem</p><h2>What happens after a caregiver is trained?</h2></div>
@@ -263,6 +365,10 @@ details p{font-size:15px;color:var(--muted);margin:12px 0 4px}
 </div>
 </section>
 </main>
+  <p class="small" style="margin:24px 0;">
+  KAALJI is an independent product concept built on published healthcare evidence, designed to make care-capacity gaps visible and guide further investigation.
+</p>
+
 <footer class="footer">
 <span>Dr. Vedanti Shah · Healthcare × Product × Technology</span>
 <a href="../../index.html#work">Back to selected work ↑</a>
